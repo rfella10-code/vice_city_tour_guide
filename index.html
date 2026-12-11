@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vice Waypoint — Visual Landmark &amp; Pin Companion</title>
+  <title>Vice Waypoint — Complete GTA 6 Safehouses, Codes, Loot &amp; Secrets Map</title>
   <style>
     :root {
       --bg: #090d16;
@@ -15,6 +15,8 @@
       --cyan: #38bdf8;
       --amber: #fbbf24;
       --green: #34d399;
+      --purple: #c084fc;
+      --orange: #fb923c;
       --border: #26334d;
     }
 
@@ -26,13 +28,10 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1220px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -40,64 +39,39 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.4rem;
+      font-size: 1.32rem;
       background: linear-gradient(90deg, var(--pink), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin: 2px 0 0;
-    }
+    .subtitle { color: var(--muted); font-size: 0.84rem; margin: 2px 0 0; }
 
-    .stats-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .stats-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .pill {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       background: rgba(56, 189, 248, 0.14);
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .pill-pink {
-      background: rgba(244, 114, 182, 0.14);
-      color: var(--pink);
-      border-color: rgba(244, 114, 182, 0.3);
-    }
+    .pill-pink { background: rgba(244, 114, 182, 0.14); color: var(--pink); border-color: rgba(244, 114, 182, 0.3); }
+    .pill-green { background: rgba(52, 211, 153, 0.14); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+    .pill-amber { background: rgba(251, 191, 36, 0.14); color: var(--amber); border-color: rgba(251, 191, 36, 0.3); }
+    .pill-purple { background: rgba(192, 132, 252, 0.14); color: var(--purple); border-color: rgba(192, 132, 252, 0.3); }
+    .pill-orange { background: rgba(251, 146, 60, 0.14); color: var(--orange); border-color: rgba(251, 146, 60, 0.3); }
 
-    .pill-green {
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--green);
-      border-color: rgba(52, 211, 153, 0.3);
-    }
-
-    .pill-amber {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--amber);
-      border-color: rgba(251, 191, 36, 0.3);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
 
     button {
       cursor: pointer;
@@ -105,8 +79,8 @@
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      padding: 7px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
@@ -116,27 +90,17 @@
       color: var(--cyan);
     }
 
-    .btn-primary {
-      background: var(--cyan);
-      color: #062033;
-      border: none;
-    }
-
-    .btn-found {
-      background: var(--green);
-      color: #042f1e;
-      border: none;
-    }
+    .btn-primary { background: var(--cyan); color: #062033; border: none; }
+    .btn-found { background: var(--green); color: #042f1e; border: none; }
+    .btn-reset { background: transparent; color: var(--muted); font-size: 0.75rem; padding: 5px 9px; }
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 16px;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 14px;
     }
 
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel);
@@ -145,81 +109,114 @@
       padding: 14px;
     }
 
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--cyan);
+    .card h2 { margin: 0 0 8px; font-size: 0.98rem; color: var(--cyan); }
+
+    .quick-select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
     }
 
     .map-frame {
-      background: #081226;
+      background: #071326;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      position: relative;
     }
 
-    svg#stylizedMap {
-      width: 100%;
-      height: auto;
+    svg#stylizedMap { width: 100%; height: auto; display: block; }
+    .pin-group { cursor: pointer; }
+
+    .code-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      font-size: 0.86rem;
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.5px;
+    }
+
+    .loot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 500px) { .loot-grid { grid-template-columns: 1fr; } }
+
+    .loot-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .loot-label {
       display: block;
-    }
-
-    .pin-group {
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .pin-group:hover circle.pin-dot {
-      stroke-width: 3.5;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
     }
 
     .schematic-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
-      margin: 10px 0;
+      padding: 9px;
+      margin: 9px 0;
     }
 
     .schematic-title {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .cue-list {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0;
-    }
-
+    .cue-list { list-style: none; padding: 0; margin: 9px 0; }
     .cue-list li {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      font-size: 0.87rem;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      font-size: 0.84rem;
     }
 
     .cue-step {
       color: var(--pink);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       display: block;
       margin-bottom: 2px;
     }
 
-    .note-input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .note-input-row { display: flex; gap: 8px; margin-top: 8px; }
     input[type="text"] {
       flex: 1;
       background: var(--panel-2);
@@ -227,259 +224,911 @@
       border-radius: 8px;
       color: var(--text);
       padding: 8px 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .action-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .legend {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .dot-swatch {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 4px;
-    }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
+    .dot-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Vice Waypoint — Visual Landmark &amp; Pin Companion</h1>
-        <p class="subtitle">Original vector map + 2D elevation schematics + 3-point visual cues (100% IP-safe second-screen tool)</p>
+        <h1>Vice Waypoint — Complete Leonida Loot, Codes &amp; Secrets</h1>
+        <p class="subtitle">27 Safehouses, Safe Codes, Unique Weapons, Rides, Stat Boosts &amp; Easter Eggs (auto-saved)</p>
       </div>
       <div class="stats-bar">
-        <span class="pill pill-green" id="progressPill">Found: 0 / 5</span>
-        <span class="pill pill-pink">Stylized Vector Map</span>
+        <span class="pill pill-green" id="progressPill">Found: 0 / 27</span>
+        <button type="button" class="btn-reset" onclick="resetProgress()">Reset Saved</button>
       </div>
     </header>
 
     <div class="filters" id="filterBar">
-      <button type="button" class="active" data-filter="all">All Pins</button>
-      <button type="button" data-filter="Stash">Hidden Stashes</button>
-      <button type="button" data-filter="Jump">Stunt Ramps</button>
-      <button type="button" data-filter="Event">Random Encounters</button>
-      <button type="button" data-filter="uncollected">Uncollected Only</button>
+      <button type="button" class="active" data-filter="all">All (27)</button>
+      <button type="button" data-filter="Safehouse">Safehouses</button>
+      <button type="button" data-filter="Safe">Safes &amp; Codes</button>
+      <button type="button" data-filter="Weapon">Weapons</button>
+      <button type="button" data-filter="Vehicle">Vehicles</button>
+      <button type="button" data-filter="Secret">Secrets &amp; Easter Eggs</button>
+      <button type="button" data-filter="uncollected">Uncollected</button>
     </div>
 
     <div class="main-grid">
-      <!-- LEFT: CUSTOM STYLIZED VECTOR MAP -->
       <div class="card">
-        <h2>1. Tap a Waypoint on the Stylized Coastline Map</h2>
+        <h2>1. Tap a Pin or Use Quick Jump</h2>
+        <select id="quickSelect" class="quick-select" onchange="selectWaypoint(this.value)"></select>
+
         <div class="map-frame">
-          <svg id="stylizedMap" viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ocean Background -->
-            <rect width="600" height="440" fill="#071326" />
-            <!-- Subtle Grid Lines -->
+          <svg id="stylizedMap" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="450" fill="#071326" />
             <g stroke="#102342" stroke-width="1">
-              <line x1="0" y1="110" x2="600" y2="110" />
-              <line x1="0" y1="220" x2="600" y2="220" />
-              <line x1="0" y1="330" x2="600" y2="330" />
-              <line x1="150" y1="0" x2="150" y2="440" />
-              <line x1="300" y1="0" x2="300" y2="440" />
-              <line x1="450" y1="0" x2="450" y2="440" />
+              <line x1="0" y1="112" x2="600" y2="112" />
+              <line x1="0" y1="225" x2="600" y2="225" />
+              <line x1="0" y1="338" x2="600" y2="338" />
+              <line x1="150" y1="0" x2="150" y2="450" />
+              <line x1="300" y1="0" x2="300" y2="450" />
+              <line x1="450" y1="0" x2="450" y2="450" />
             </g>
 
-            <!-- Stylized Mainland Peninsula (Original Vector Shapes) -->
-            <path d="M 40,30 L 350,30 L 390,120 L 365,240 L 395,350 L 310,410 L 60,410 Z" fill="#13223b" stroke="#28406b" stroke-width="2" />
-            <!-- Stylized Barrier Island (East Beach Strip) -->
-            <path d="M 435,55 L 495,55 L 510,210 L 490,365 L 440,365 L 455,210 Z" fill="#162847" stroke="#2d4a7c" stroke-width="2" />
-            <!-- Causeway Bridges -->
-            <line x1="378" y1="125" x2="448" y2="125" stroke="#475569" stroke-width="5" />
-            <line x1="370" y1="255" x2="450" y2="255" stroke="#475569" stroke-width="5" />
-            <!-- Stylized Highway Spine -->
-            <path d="M 160,35 L 210,180 L 185,395" fill="none" stroke="#1e3a5f" stroke-width="4" stroke-dasharray="8 6" />
+            <!-- North: Mount Kalaga & Manifest Canyon -->
+            <path d="M 190,12 L 365,12 L 355,58 L 200,58 Z" fill="#15243d" stroke="#2d4a7c" stroke-width="1.5" />
+            <!-- West Coast: Port Gellhorn & Pelican Valley -->
+            <path d="M 35,45 L 185,45 L 210,165 L 195,285 L 140,340 L 45,320 Z" fill="#13223b" stroke="#28406b" stroke-width="2" />
+            <!-- Central Grassrivers & Lakes -->
+            <path d="M 215,65 L 355,65 L 365,310 L 220,310 Z" fill="#102833" stroke="#1e4959" stroke-width="1.5" />
+            <!-- East Metro: Vice City, Balsero, Little Cuba, La Perle -->
+            <path d="M 375,55 L 475,55 L 485,320 L 380,320 Z" fill="#162847" stroke="#2d4a7c" stroke-width="2" />
+            <!-- Barrier Island: Vice Beach / Ocean Beach -->
+            <path d="M 505,80 L 555,80 L 562,315 L 510,315 Z" fill="#182c4e" stroke="#38bdf8" stroke-width="1.5" />
+            <!-- Southern Keys & Sharktooth Island -->
+            <path d="M 165,380 L 285,372 L 280,418 L 160,418 Z" fill="#13223b" stroke="#28406b" stroke-width="1.5" />
+            <path d="M 335,385 L 510,372 L 528,408 L 345,420 Z" fill="#13223b" stroke="#28406b" stroke-width="1.5" />
 
-            <!-- Original Zone Labels -->
-            <text x="115" y="95" fill="#64748b" font-size="12" font-weight="700" letter-spacing="1.5">NORTH METRO</text>
-            <text x="110" y="235" fill="#64748b" font-size="12" font-weight="700" letter-spacing="1.5">DOWNTOWN CORE</text>
-            <text x="115" y="365" fill="#64748b" font-size="12" font-weight="700" letter-spacing="1.5">PORT &amp; DOCKS</text>
-            <text x="444" y="392" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1">BEACH STRIP</text>
+            <!-- Causeways -->
+            <line x1="478" y1="155" x2="512" y2="155" stroke="#475569" stroke-width="4" />
+            <line x1="478" y1="255" x2="512" y2="255" stroke="#475569" stroke-width="4" />
 
-            <!-- Pins rendered dynamically by JS -->
+            <!-- Region Labels -->
+            <text x="218" y="34" fill="#64748b" font-size="9.5" font-weight="700">MT. KALAGA / MANIFEST CANYON</text>
+            <text x="58" y="72" fill="#64748b" font-size="10" font-weight="700">PORT GELLHORN</text>
+            <text x="62" y="296" fill="#64748b" font-size="10" font-weight="700">PELICAN VALLEY</text>
+            <text x="242" y="192" fill="#64748b" font-size="10" font-weight="700">GRASSRIVERS</text>
+            <text x="392" y="82" fill="#64748b" font-size="10" font-weight="700">VICE CITY / BALSERO</text>
+            <text x="513" y="332" fill="#64748b" font-size="9" font-weight="700">BEACH</text>
+            <text x="368" y="434" fill="#64748b" font-size="10" font-weight="700">LEONIDA KEYS</text>
+
             <g id="pinLayer"></g>
           </svg>
         </div>
 
         <div class="legend">
-          <span><i class="dot-swatch" style="background:#f472b6;"></i>Hidden Stash</span>
-          <span><i class="dot-swatch" style="background:#fbbf24;"></i>Stunt Ramp</span>
-          <span><i class="dot-swatch" style="background:#38bdf8;"></i>Random Encounter</span>
-          <span><i class="dot-swatch" style="background:#34d399;"></i>Found / Completed</span>
+          <span><i class="dot-swatch" style="background:#c084fc;"></i>Safehouse</span>
+          <span><i class="dot-swatch" style="background:#fbbf24;"></i>Safe / Code</span>
+          <span><i class="dot-swatch" style="background:#f472b6;"></i>Weapon</span>
+          <span><i class="dot-swatch" style="background:#38bdf8;"></i>Vehicle</span>
+          <span><i class="dot-swatch" style="background:#fb923c;"></i>Secret / Easter Egg</span>
+          <span><i class="dot-swatch" style="background:#34d399;"></i>Found</span>
         </div>
       </div>
 
-      <!-- RIGHT: TACTICAL MICRO-RADAR & 3 VISUAL CUES -->
-      <div class="card" id="detailCard">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="card" id="detailCard"></div>
     </div>
   </div>
 
   <script>
-    const WAYPOINTS = [
+    const STORAGE_KEY = "vice_waypoint_gta6_v4_merged";
+
+    const DEFAULT_WAYPOINTS = [
       {
         id: "wp_01",
-        code: "#01",
-        title: "Neon Strip Hotel Rooftop Stash",
-        zone: "Beach Strip",
-        category: "Stash",
-        x: 476,
+        codeNum: "#01",
+        title: "Bayside Apartment & Del Rio Garage",
+        zone: "Bayside / Del Rio Blvd (La Perle)",
+        tags: ["Safehouse", "Safe", "Vehicle"],
+        primaryType: "Safehouse",
+        x: 438,
         y: 112,
-        elevation: "Rooftop (2nd Tier)",
-        approach: "North Alley Ladder (On Foot)",
-        found: false,
+        safeCode: "Garage: 92665 | PC: Muffins - Queen - 15",
+        codeHint: "Check laptop clues in Bayside Apartment, then enter 92665 at the pink-bow garage",
+        cashTake: "Free Safehouse + Free Garage",
+        weaponLoot: "Safehouse / Stash Access",
+        vehicleLoot: "Vanessa's Growler (Owned Vehicle)",
+        elevation: "Apartment Laptop + Street Garage",
         schematic: {
-          roadLabel: "EAST OCEAN BLVD",
-          buildingLabel: "ART DECO HOTEL",
-          entryLabel: "YELLOW LADDER (NORTH)",
-          targetLabel: "HVAC UNIT (SE ROOF)",
-          arrowText: "Enter North Alley → Climb Ladder → Head SE"
+          roadLabel: "DEL RIO BOULEVARD / BAYSIDE",
+          buildingLabel: "BAYSIDE APT + GARAGE (PINK BOW)",
+          entryLabel: "LAPTOP CLUE → KEYPAD (92665)",
+          targetLabel: "FREE GARAGE + VANESSA'S GROWLER",
+          arrowText: "Bayside PC Clue → Del Rio Garage 92665"
         },
         cues: [
-          { step: "1. Street-Level Anchor", text: "Look for the pink-and-cyan vertical neon hotel sign facing the beachfront avenue." },
-          { step: "2. Entry Point", text: "Duck into the narrow service alley on the north wall; a yellow metal ladder sits behind two green dumpsters." },
-          { step: "3. Exact Target Spot", text: "Once on the roof, walk to the southeast corner behind the double AC units." }
-        ],
-        playerNotes: []
+          { step: "1. Apartment Clue", text: "Check the laptop chat clues in the Bayside Apartment safehouse (Muffins - Queen - 15)." },
+          { step: "2. Garage Keypad", text: "Head to the garage marked with a pink bow on Del Rio Boulevard and punch in 92665." },
+          { step: "3. Exact Reward", text: "Unlocks Del Rio Boulevard Garage as a free safehouse garage and claims Vanessa's Growler." }
+        ]
       },
       {
         id: "wp_02",
-        code: "#02",
-        title: "Causeway Pillar Underpass Cache",
-        zone: "Central Causeway",
-        category: "Stash",
-        x: 412,
-        y: 255,
-        elevation: "Sub-Level / Waterline",
-        approach: "West Seawall Boat Ramp",
-        found: false,
+        codeNum: "#02",
+        title: "Brian's Lockup (Key Lento)",
+        zone: "Key Lento",
+        tags: ["Safehouse", "Safe"],
+        primaryType: "Safehouse",
+        x: 245,
+        y: 352,
+        safeCode: "7700",
+        codeHint: "Given during Chapter 1 'Lab Fees' to fence stolen loot",
+        cashTake: "Loot Fencing + Brian's Strongbox",
+        weaponLoot: "Stash / Lockup Access",
+        vehicleLoot: "Lockup Yard Access",
+        elevation: "Ground Lockup Building",
         schematic: {
-          roadLabel: "OVERHEAD BRIDGE DECK",
-          buildingLabel: "CONCRETE PIER #4",
-          entryLabel: "ROCKY LEDGE (WEST)",
-          targetLabel: "CRATE BEHIND PILING",
-          arrowText: "Drop under West Bridge → Walk East along seawall"
+          roadLabel: "KEY LENTO ACCESS ROAD",
+          buildingLabel: "BRIAN'S LOCKUP",
+          entryLabel: "KEYPAD DOOR (7700)",
+          targetLabel: "STRONGBOX & LOOT FENCING",
+          arrowText: "Enter 7700 at Keypad → Access Lockup"
         },
         cues: [
-          { step: "1. Street-Level Anchor", text: "Stop at the western entrance of the central causeway before the toll arches." },
-          { step: "2. Entry Point", text: "Take the concrete maintenance stairs down to the waterline walkway beneath the bridge." },
-          { step: "3. Exact Target Spot", text: "Tucked behind the fourth support pillar next to blue storage barrels." }
-        ],
-        playerNotes: []
+          { step: "1. Street-Level Anchor", text: "Brian's storage lockup in Key Lento." },
+          { step: "2. Entry Code", text: "Enter 7700 on the lockup keypad door." },
+          { step: "3. Exact Utility", text: "Gives you a place to fence loot and access Brian's strongbox inside." }
+        ]
       },
       {
         id: "wp_03",
-        code: "#03",
-        title: "Multi-Deck Garage Skybridge Ramp",
-        zone: "Downtown Core",
-        category: "Jump",
-        x: 245,
-        y: 205,
-        elevation: "Elevated (4th Floor Deck)",
-        approach: "South Spiral Ramp (High Speed)",
-        found: false,
+        codeNum: "#03",
+        title: "Watson Bay Safehouse Stash",
+        zone: "North of Watson Bay (West of Hamlet)",
+        tags: ["Safehouse", "Safe", "Weapon", "Vehicle"],
+        primaryType: "Safehouse",
+        x: 278,
+        y: 122,
+        safeCode: "1819",
+        codeHint: "Last line of an email on the kitchen computer",
+        cashTake: "Safe + B&G Quantum Watch",
+        weaponLoot: "La Polilla Negra VF-G1 Rifle",
+        vehicleLoot: "Canis Black Moth Kamacho",
+        elevation: "2nd Floor Under Microwave",
         schematic: {
-          roadLabel: "METRO AVENUE BELOW",
-          buildingLabel: "PARKING GARAGE P4",
-          entryLabel: "SOUTH SPIRAL ENTRY",
-          targetLabel: "WOODEN RAMP (NORTH EDGE)",
-          arrowText: "Drive to Top Deck → Line up North-Northwest"
+          roadLabel: "WATSON BAY COAST ROAD",
+          buildingLabel: "SAFEHOUSE KITCHEN (2F)",
+          entryLabel: "PC EMAIL → UNDER MICROWAVE",
+          targetLabel: "SAFE (1819) + BLACK MOTH KAMACHO",
+          arrowText: "Read Kitchen PC → Unlock Microwave Safe (1819)"
         },
         cues: [
-          { step: "1. Street-Level Anchor", text: "Glass-fronted multi-story parking structure one block east of the main highway." },
-          { step: "2. Entry Point", text: "Drive up the interior spiral all the way to the open-air P4 roof deck." },
-          { step: "3. Exact Target Spot", text: "Angled plywood ramp between two yellow concrete barriers pointing toward the adjacent plaza." }
-        ],
-        playerNotes: []
+          { step: "1. Street-Level Anchor", text: "Coastal safehouse just north of Watson Bay and west of Hamlet." },
+          { step: "2. Hidden Safe Location", text: "Head upstairs—the safe is hidden directly under the kitchen microwave; open it with code 1819." },
+          { step: "3. Weapon & Off-Roader", text: "Grab the La Polilla Negra VF-G1 rifle, B&G Ark Royal Quantum watch, and Canis Black Moth Kamacho." }
+        ]
       },
       {
         id: "wp_04",
-        code: "#04",
-        title: "Container Yard Night Handoff",
-        zone: "Port & Docks",
-        category: "Event",
-        x: 215,
-        y: 355,
-        elevation: "Ground Level (Maze)",
-        approach: "East Gate Rail Tracks",
-        found: false,
+        codeNum: "#04",
+        title: "La Cascara Motel Hideout",
+        zone: "West Port Gellhorn",
+        tags: ["Safe", "Weapon", "Vehicle"],
+        primaryType: "Safe",
+        x: 84,
+        y: 125,
+        safeCode: "6969",
+        codeHint: "Code written on wall map upstairs at Brooks Boatworks",
+        cashTake: "$21,600 – $47,200",
+        weaponLoot: "Scrapper VF5C SMG (Silenced)",
+        vehicleLoot: "Vapid Firebug Dominator",
+        elevation: "2nd Floor Lieutenant Room",
         schematic: {
-          roadLabel: "DOCKSIDE PERIMETER RD",
-          buildingLabel: "RED CRANE BAY 3",
-          entryLabel: "OPEN RAIL GATE (EAST)",
-          targetLabel: "BLUE CONTAINER ALLEY",
-          arrowText: "Follow Rail Tracks → Turn Left at Crane #3"
+          roadLabel: "WEST PORT GELLHORN COAST RD",
+          buildingLabel: "BURNT-OUT MOTEL",
+          entryLabel: "EXTERIOR STAIRS (2F)",
+          targetLabel: "SAFE (6969) + DOMINATOR",
+          arrowText: "Clear Courtyard → 2F Lieutenant Room → Garage"
         },
         cues: [
-          { step: "1. Street-Level Anchor", text: "Tall red gantry crane labeled '03' visible above the stacked shipping containers." },
-          { step: "2. Entry Point", text: "Follow the rusted train tracks through the open chain-link gate on the east side." },
-          { step: "3. Exact Target Spot", text: "Small clearing between two stacked blue containers lit by a single amber floodlight." }
-        ],
-        playerNotes: []
+          { step: "1. Street-Level Anchor", text: "Charred, burnt-out two-story motel just south of Gellhorn Outfitters on the west side of Port Gellhorn." },
+          { step: "2. Entry & Safe Code", text: "Climb to the Lieutenant's room and enter code 6969 on the safe (also found on Brooks Boatworks' upstairs map)." },
+          { step: "3. Weapon & Vehicle", text: "Grab the suppressed Scrapper VF5C SMG inside and drive out the Vapid Firebug Dominator." }
+        ]
       },
       {
         id: "wp_05",
-        code: "#05",
-        title: "Canal Spillway Overlook Jump",
-        zone: "North Metro",
-        category: "Jump",
-        x: 280,
+        codeNum: "#05",
+        title: "Brooks Boatworks Double Safe",
+        zone: "North Port Gellhorn Waterfront",
+        tags: ["Safe", "Weapon", "Vehicle"],
+        primaryType: "Vehicle",
+        x: 138,
         y: 88,
-        elevation: "Street Level → Canal Gap",
-        approach: "West Cul-de-Sac Straightaway",
-        found: false,
+        safeCode: "6823 + Screwdriver",
+        codeHint: "Warehouse safe code 6823 is on the upstairs wall map; back office safe uses a screwdriver",
+        cashTake: "$30,100 – $42,600",
+        weaponLoot: "Clunker 556 Assault Rifle",
+        vehicleLoot: "Vapid Smuggler Caracara",
+        elevation: "Ground Office + 2F Pool Room",
         schematic: {
-          roadLabel: "NORTH CANAL CHANNEL",
-          buildingLabel: "DRAINAGE PUMP HOUSE",
-          entryLabel: "WEST ACCESS ROAD",
-          targetLabel: "SLOPED EMBANKMENT",
-          arrowText: "Build speed from West → Launch East over Canal"
+          roadLabel: "NORTH BRIDGE WATERFRONT",
+          buildingLabel: "GREEN WOOD OFFICE + GRAY BLDG",
+          entryLabel: "UPSTAIRS POOL ROOM",
+          targetLabel: "2 SAFES + SMUGGLER CARACARA",
+          arrowText: "Green Office Safe → Gray Bldg 2F (6823)"
         },
         cues: [
-          { step: "1. Street-Level Anchor", text: "Concrete flood-control pump station with a green corrugated roof." },
-          { step: "2. Entry Point", text: "Start two blocks west on the straight access road for maximum speed." },
-          { step: "3. Exact Target Spot", text: "Natural dirt-and-concrete embankment wedged between the pump wall and guardrail." }
-        ],
-        playerNotes: []
+          { step: "1. Street-Level Anchor", text: "North waterfront boatyard right beside the large bridge in Port Gellhorn." },
+          { step: "2. Two Safes", text: "Pry the first safe in the green wooden back office with a screwdriver; unlock the second upstairs in the gray pool-table room with 6823." },
+          { step: "3. Weapon & Vehicle", text: "Loot the Clunker 556 rifle and extract the Vapid Smuggler Caracara truck." }
+        ]
+      },
+      {
+        id: "wp_06",
+        codeNum: "#06",
+        title: "Kingpin Bowling Office Safe",
+        zone: "Port Gellhorn",
+        tags: ["Safe"],
+        primaryType: "Safe",
+        x: 118,
+        y: 162,
+        safeCode: "0300",
+        codeHint: "Also marked on the wall map upstairs at Brooks Boatworks",
+        cashTake: "~$3,000 – $5,000",
+        weaponLoot: "Cash Stash",
+        vehicleLoot: "None",
+        elevation: "NE Back Office",
+        schematic: {
+          roadLabel: "PORT GELLHORN STRIP",
+          buildingLabel: "KINGPIN BOWLING",
+          entryLabel: "NE BACK OFFICE",
+          targetLabel: "OFFICE SAFE (0300)",
+          arrowText: "Enter Bowling Alley → NE Office → Enter 0300"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Kingpin Bowling venue in Port Gellhorn." },
+          { step: "2. Entry Point", text: "Head to the small office in the northeast corner." },
+          { step: "3. Safe Code", text: "Enter 0300 to open the office safe for cash." }
+        ]
+      },
+      {
+        id: "wp_07",
+        codeNum: "#07",
+        title: "Black Eagle Warehouse Office",
+        zone: "Balsero (Vice City)",
+        tags: ["Safe", "Weapon"],
+        primaryType: "Safe",
+        x: 416,
+        y: 158,
+        safeCode: "Door: 789987 | Safe: 031462",
+        codeHint: "Office safe code matches the birth date on the office PC",
+        cashTake: "High-Value Stash + .50 Cal",
+        weaponLoot: "Black Eagle Import Kalinga (.50 Cal)",
+        vehicleLoot: "None (Office Stash)",
+        elevation: "Ground Floor Keypad Office",
+        schematic: {
+          roadLabel: "BALSERO WAREHOUSE ROW",
+          buildingLabel: "BLACK EAGLE WAREHOUSE",
+          entryLabel: "DOOR (789987) → PC CLUE",
+          targetLabel: "SAFE (031462) → .50 KALINGA",
+          arrowText: "Door 789987 → Check PC → Safe 031462"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Black Eagle logistics warehouse in the Balsero industrial district." },
+          { step: "2. Entry & Safe Code", text: "Unlock the office door with 789987, check the office PC, and enter 031462 into the safe on the right." },
+          { step: "3. Exact Reward", text: "Claim the custom dark-gray & zebra-barrel Black Eagle Import Kalinga .50 Cal pistol." }
+        ]
+      },
+      {
+        id: "wp_08",
+        codeNum: "#08",
+        title: "Janjak's Garage",
+        zone: "La Perle",
+        tags: ["Safe", "Vehicle", "Weapon"],
+        primaryType: "Vehicle",
+        x: 454,
+        y: 192,
+        safeCode: "4444",
+        codeHint: "Written on a sticky note on the fridge / plate clue",
+        cashTake: "Garage Safe Cash",
+        weaponLoot: "San4San KZ-59 Rifle",
+        vehicleLoot: "Pink Gin Tulip",
+        elevation: "Ground Garage Office",
+        schematic: {
+          roadLabel: "LA PERLE STREET",
+          buildingLabel: "JANJAK'S GARAGE",
+          entryLabel: "FRIDGE STICKY NOTE (4444)",
+          targetLabel: "SAFE (4444) + PINK GIN TULIP",
+          arrowText: "Check Fridge Note → Open Safe (4444)"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Janjak's Garage in La Perle." },
+          { step: "2. Safe Code", text: "Check the sticky note on the fridge and enter 4444 on the office safe." },
+          { step: "3. Loot & Ride", text: "Grab cash, the San4San KZ-59 rifle, and look for the Pink Gin Tulip." }
+        ]
+      },
+      {
+        id: "wp_09",
+        codeNum: "#09",
+        title: "Nova Auto Junkyard",
+        zone: "Near Hamlet (M7 Territory)",
+        tags: ["Safe", "Weapon", "Vehicle"],
+        primaryType: "Safe",
+        x: 318,
+        y: 158,
+        safeCode: "7777",
+        codeHint: "Painted on the wall behind the safe",
+        cashTake: "Junkyard Safe Cash",
+        weaponLoot: "Marabunta Grande KZ-59",
+        vehicleLoot: "Albany Teniente Manana",
+        elevation: "Garage Office",
+        schematic: {
+          roadLabel: "HAMLET ACCESS ROAD",
+          buildingLabel: "NOVA AUTO JUNKYARD",
+          entryLabel: "GARAGE OFFICE",
+          targetLabel: "SAFE (7777) + MANANA",
+          arrowText: "Clear M7 Yard → Enter 7777 on Safe"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Nova Auto Junkyard near Hamlet." },
+          { step: "2. Safe Code", text: "Enter 7777 on the garage office safe." },
+          { step: "3. Loot & Ride", text: "Collect the cash, Marabunta Grande KZ-59 rifle, and Albany Teniente Manana." }
+        ]
+      },
+      {
+        id: "wp_10",
+        codeNum: "#10",
+        title: "Pelican Valley Research Outpost",
+        zone: "Pelican Valley Coast",
+        tags: ["Safe", "Weapon"],
+        primaryType: "Weapon",
+        x: 84,
+        y: 252,
+        safeCode: "PC: CLEAVES | Door: 0212 | Safe: 0072",
+        codeHint: "Turn power on outside Safehouse, log into PC with CLEAVES",
+        cashTake: "$1,085 + Military SMG",
+        weaponLoot: "Crabshack VF5 SMG (Nuclear Wrap)",
+        vehicleLoot: "Boat Shack Access",
+        elevation: "Waterfront Boat Shack",
+        schematic: {
+          roadLabel: "PELICAN VALLEY SHORELINE",
+          buildingLabel: "SAFEHOUSE PC (CLEAVES)",
+          entryLabel: "BOATHOUSE KEYPAD (0212)",
+          targetLabel: "SAFE (0072) + CRABSHACK VF5",
+          arrowText: "Power On → PC (CLEAVES) → Door 0212 → Safe 0072"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Abandoned coastal research outpost and safehouse in Pelican Valley." },
+          { step: "2. Power & Computer", text: "Flip the exterior power breaker on, log into the bedroom PC using CLEAVES, then unlock the boathouse with 0212." },
+          { step: "3. Exact Target Spot", text: "Open the inner safe with 0072 to grab the bloodied nuclear-wrap Crabshack VF5 SMG." }
+        ]
+      },
+      {
+        id: "wp_11",
+        codeNum: "#11",
+        title: "Casa Guardia Gang Fortress",
+        zone: "Northeast Little Cuba (NW 3rd Ave)",
+        tags: ["Safe", "Weapon", "Vehicle"],
+        primaryType: "Vehicle",
+        x: 405,
+        y: 235,
+        safeCode: "1965",
+        codeHint: "Use exterior ladders to reach the roof drop-down",
+        cashTake: "Safe + Crowex Ambassador Watch",
+        weaponLoot: "Guardia Brothers FRA Assault Rifle",
+        vehicleLoot: "Benefactor Nightlight Schafter",
+        elevation: "Roof Drop-Down / Compound",
+        schematic: {
+          roadLabel: "NW 3RD AVENUE (LITTLE CUBA)",
+          buildingLabel: "CASA GUARDIA COMPOUND",
+          entryLabel: "EXTERIOR LADDER → ROOF DROP",
+          targetLabel: "SAFE (1965) + NIGHTLIGHT SCHAFTER",
+          arrowText: "Climb Ladder → Roof Drop → Safe 1965"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Fortified compound on NW 3rd Avenue in the northeast corner of Little Cuba." },
+          { step: "2. Entry & Safe Code", text: "Use the exterior ladders to reach the roof, drop through the opening, and open the safe with 1965." },
+          { step: "3. Vehicle & Rifle", text: "Collect the Guardia Brothers FRA assault rifle, Crowex watch, and Benefactor Nightlight Schafter." }
+        ]
+      },
+      {
+        id: "wp_12",
+        codeNum: "#12",
+        title: "Sunlite Motel Crime-Scene Room",
+        zone: "Ocean Beach (Vice Beach)",
+        tags: ["Weapon"],
+        primaryType: "Weapon",
+        x: 534,
+        y: 215,
+        safeCode: "No Code Needed (World Find)",
+        codeHint: "2nd floor crime-scene room",
+        cashTake: "Free World Pickup",
+        weaponLoot: "Little Friend W-10 Micro SMG",
+        vehicleLoot: "None",
+        elevation: "2nd Floor Exterior Walkway",
+        schematic: {
+          roadLabel: "OCEAN BEACH STRIP",
+          buildingLabel: "SUNLITE MOTEL (2ND FLOOR)",
+          entryLabel: "2F CRIME-SCENE ROOM",
+          targetLabel: "LITTLE FRIEND W-10 SMG",
+          arrowText: "Climb to 2nd Floor → Enter Crime-Scene Room"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Sunlite Motel on the Ocean Beach barrier island strip." },
+          { step: "2. Entry Point", text: "Take the exterior stairs up to the 2nd-floor balcony and enter the taped-off crime-scene room." },
+          { step: "3. Exact Target Spot", text: "Pick up the matte black-gray Little Friend W-10 micro SMG inside the room." }
+        ]
+      },
+      {
+        id: "wp_13",
+        codeNum: "#13",
+        title: "Palmer Fishing Warehouse",
+        zone: "Bobcat Key",
+        tags: ["Safe", "Weapon"],
+        primaryType: "Safe",
+        x: 205,
+        y: 396,
+        safeCode: "1886",
+        codeHint: "Email on the PC screen",
+        cashTake: "$10,000 + Crowex Elite Watch",
+        weaponLoot: "La Polilla Negra KZ-59 Rifle",
+        vehicleLoot: "None",
+        elevation: "2nd Floor Loft",
+        schematic: {
+          roadLabel: "BOBCAT KEY WATERFRONT",
+          buildingLabel: "PALMER FISHING WAREHOUSE",
+          entryLabel: "PC EMAIL → 2F STAIRS",
+          targetLabel: "UPSTAIRS SAFE (1886) + KZ-59",
+          arrowText: "Check PC Email → Go Upstairs → Enter 1886"
+        },
+        cues: [
+          { step: "1. Island Anchor", text: "Waterfront fishing warehouse on Bobcat Key in the southern islands." },
+          { step: "2. Entry & Safe Code", text: "Read the email on the PC screen, head upstairs, and open the safe with 1886 for $10,000 and a Crowex watch." },
+          { step: "3. Weapon Pickup", text: "Grab the La Polilla Negra KZ-59 assault rifle before leaving." }
+        ]
+      },
+      {
+        id: "wp_14",
+        codeNum: "#14",
+        title: "Chatfield Storage & Logistics",
+        zone: "NW Waxman Island Dockyard",
+        tags: ["Safe", "Weapon", "Vehicle"],
+        primaryType: "Vehicle",
+        x: 452,
+        y: 282,
+        safeCode: "Yard Safe: 5800",
+        codeHint: "Laptop inside an open container by a green tent",
+        cashTake: "$5,500 – $10,000",
+        weaponLoot: "Quarter Mile ES9 Pistol (Silenced)",
+        vehicleLoot: "Progen Purple Drank Emerus",
+        elevation: "Ground Dockyard Warehouse",
+        schematic: {
+          roadLabel: "NW WAXMAN ISLAND DOCKS",
+          buildingLabel: "CHATFIELD LOGISTICS BAY",
+          entryLabel: "CONTAINER LAPTOP (5800)",
+          targetLabel: "PURPLE DRANK EMERUS + ES9",
+          arrowText: "Check Container Laptop → Safe 5800 & Emerus"
+        },
+        cues: [
+          { step: "1. Street-Level Anchor", text: "Dockyard warehouse on the northwest corner of Waxman Island." },
+          { step: "2. Code & Entry", text: "Check the laptop in the open container near the green tent for 5800, and clear perimeter security." },
+          { step: "3. Supercar & Silenced Gun", text: "Loot the pre-suppressed Quarter Mile ES9 pistol, safe cash, and drive out the Progen Purple Drank Emerus hypercar." }
+        ]
+      },
+      {
+        id: "wp_15",
+        codeNum: "#15",
+        title: "President Russo's Sharktooth Bunker",
+        zone: "Sharktooth Island (North of Waning Sands)",
+        tags: ["Safe", "Weapon", "Secret"],
+        primaryType: "Weapon",
+        x: 432,
+        y: 392,
+        safeCode: "Door: 010317 | Safe: 2975",
+        codeHint: "Part 1 of the Brainwashing Program secret questline",
+        cashTake: "Bunker Stash + Heavy Pistol",
+        weaponLoot: "Russo's 1992 Heavy Pistol",
+        vehicleLoot: "Boat / Helicopter Recommended",
+        elevation: "Subterranean Bunker",
+        schematic: {
+          roadLabel: "SHARKTOOTH ISLAND COAST",
+          buildingLabel: "BUNKER BLAST DOOR (010317)",
+          entryLabel: "UNDERGROUND VAULT",
+          targetLabel: "SAFE (2975) → RUSSO'S 1992",
+          arrowText: "Bunker Door 010317 → Inner Safe 2975"
+        },
+        cues: [
+          { step: "1. Island Anchor", text: "Offshore Sharktooth Island directly north of Waning Sands in the Keys." },
+          { step: "2. Entry Point", text: "Enter door code 010317 to breach President Russo's underground bunker." },
+          { step: "3. Exact Target Spot", text: "Unlock the bunker safe with 2975 for Russo's green-sheen steel 1992 heavy pistol." }
+        ]
+      },
+      {
+        id: "wp_16",
+        codeNum: "#16",
+        title: "Brainwashing Hatch #2 (Focus Upgrade)",
+        zone: "Highway South of North Mariana",
+        tags: ["Secret", "Safe", "Weapon"],
+        primaryType: "Secret",
+        x: 412,
+        y: 95,
+        safeCode: "Hatch: 085355 | Inner: 090607 | PC: President Russo 0612",
+        codeHint: "Follow Catalan Blvd vet → NW 4th Ave pink building → Sharktooth → South of North Mariana",
+        cashTake: "Permanent Focus Upgrade",
+        weaponLoot: "Cold War 556, Hauners Ridgway, Duke 1922 & Brainwasher 1922",
+        vehicleLoot: "None",
+        elevation: "Underground Time-Loop Facility",
+        schematic: {
+          roadLabel: "SOUTH OF NORTH MARIANA HWY",
+          buildingLabel: "PRESIDENT'S HATCH (085355)",
+          entryLabel: "KEYPAD (090607) + PC LOGIN",
+          targetLabel: "4 GUNS + PERMANENT FOCUS UPGRADE",
+          arrowText: "Hatch 085355 → Loop → Keypad 090607 → PC"
+        },
+        cues: [
+          { step: "1. Quest Chain", text: "Meet the veteran at Friends of Freedom (Catalan Blvd), search the pink building on NW 4th Ave, clear Sharktooth Island, then find the hatch south of North Mariana." },
+          { step: "2. Codes & PC Login", text: "Enter 085355 on the hatch, clear the reception loop, enter 090607 on the inner keypad, and log into the PC as 'President Russo 0612'." },
+          { step: "3. Massive Payoff", text: "Unlocks Cold War 556, Hauners Ridgway, Duke 1922, Brainwasher 1922, and a permanent Focus stat upgrade." }
+        ]
+      },
+      {
+        id: "wp_17",
+        codeNum: "#17",
+        title: "UFO Abduction & Area 51 Alien Base",
+        zone: "NW of Starlet Motel → Swamp South of Hamlet",
+        tags: ["Secret"],
+        primaryType: "Secret",
+        x: 288,
+        y: 235,
+        safeCode: "Save-Specific Dream Bar Code",
+        codeHint: "Drive alone NW of Starlet Motel after 2:00 AM, get abducted, then sleep repeatedly",
+        cashTake: "Permanent Health + Stamina + Focus Boost",
+        weaponLoot: "Alien Encounter",
+        vehicleLoot: "Woman's Car Trigger",
+        elevation: "Swamp Facility South of Hamlet",
+        schematic: {
+          roadLabel: "DIRT ROAD NW OF STARLET MOTEL (2 AM)",
+          buildingLabel: "UFO BEAM → MOTHERSHIP DREAM",
+          entryLabel: "COUNT KEYPAD BARS IN DREAM",
+          targetLabel: "ALL 3 STATS PERMANENTLY BOOSTED",
+          arrowText: "2 AM Abduction → Sleep Loop → Swamp Base"
+        },
+        cues: [
+          { step: "1. Trigger Abduction (2:00 AM)", text: "Drive alone on the dirt back road northwest of Starlet Motel (Kelly County) after 2:00 AM, free the woman in the beam, and enter her car." },
+          { step: "2. Decode Your Dream", text: "After waking up, sleep repeatedly with that same character until a dream shows keypad bars pointing to the swamp south of Hamlet." },
+          { step: "3. Triple Stat Boost", text: "Enter your save-specific bar code at the swamp facility and free the grey alien for a permanent boost to Health, Stamina, and Focus." }
+        ]
+      },
+      {
+        id: "wp_18",
+        codeNum: "#18",
+        title: "2002 Malibu Club Time Portal",
+        zone: "Key Lento Tower → 12 Substations → T.H. Power Station",
+        tags: ["Secret", "Vehicle"],
+        primaryType: "Secret",
+        x: 342,
+        y: 112,
+        safeCode: "Spell: LIFE IS PASSING ME BY (7 PM – 6 AM)",
+        codeHint: "Do NOT die, get busted, fast-travel, or switch characters mid-chain",
+        cashTake: "Tommy Vercetti's Hawaiian Shirt",
+        weaponLoot: "2002 Malibu Club Cameo (Ken Paul)",
+        vehicleLoot: "Malibu Zombie Bobber Motorcycle",
+        elevation: "Reactor 2 Portal",
+        schematic: {
+          roadLabel: "BADGER R&D TOWER → T.H. POWER STATION",
+          buildingLabel: "12 LPL POWER SUBSTATIONS",
+          entryLabel: "REACTOR 2 PORTAL (7 PM–6 AM)",
+          targetLabel: "VERCETTI SHIRT + ZOMBIE BOBBER",
+          arrowText: "Tower Lever → 12 Substations → Reactor 2"
+        },
+        cues: [
+          { step: "1. Start at Key Lento", text: "Pull the lever at the Badger R&D radio tower in Key Lento, then flip the 12 LPL power substations in order (spelling LIFE IS PASSING ME BY)." },
+          { step: "2. Enter Reactor 2", text: "Without dying, getting busted, fast-traveling, or switching characters, enter Reactor 2 at T.H. Power Station (east of Hamlet) between 7 PM and 6 AM." },
+          { step: "3. 2002 Reward", text: "Warps you into the 2002 Malibu Club with Ken Paul and unlocks Tommy Vercetti's shirt and the Malibu Zombie Bobber." }
+        ]
+      },
+      {
+        id: "wp_19",
+        codeNum: "#19",
+        title: "Monument of Leonidan Supremacy",
+        zone: "Manifest Canyon (SR 73) → Evergreen Cabin",
+        tags: ["Secret", "Safe", "Weapon"],
+        primaryType: "Secret",
+        x: 255,
+        y: 38,
+        safeCode: "7304",
+        codeHint: "Scan 4 symbols at the 4-horse monument with WAiNK + read 2 hidden emails",
+        cashTake: "Jewelry Lockbox",
+        weaponLoot: "Tallaloko Knife",
+        vehicleLoot: "None",
+        elevation: "Evergreen Cabin (West Shore, Lake Tallaloko)",
+        schematic: {
+          roadLabel: "STATE ROUTE 73 (MANIFEST CANYON)",
+          buildingLabel: "4-HORSE MONUMENT → WAiNK SCAN",
+          entryLabel: "EVERGREEN CABIN KEYPAD (7304)",
+          targetLabel: "TALLALOKO KNIFE + JEWELRY",
+          arrowText: "Scan 4 Symbols → Lake Tallaloko Cabin → 7304"
+        },
+        cues: [
+          { step: "1. Monument Scan", text: "Find the four rearing horses with a burning golden globe in Manifest Canyon (State Route 73) and scan all four symbols with the WAiNK app." },
+          { step: "2. Crack Code 7304", text: "Combine the scanned glyphs with two hidden emails to get code 7304." },
+          { step: "3. Ritual Room Loot", text: "Enter 7304 at Evergreen Cabin on the west shore of Lake Tallaloko to claim the Tallaloko Knife and jewelry lockbox." }
+        ]
+      },
+      {
+        id: "wp_20",
+        codeNum: "#20",
+        title: "Circles of Hell (Satan Boss Fight)",
+        zone: "Northern Port Gellhorn",
+        tags: ["Secret", "Weapon"],
+        primaryType: "Secret",
+        x: 105,
+        y: 56,
+        safeCode: "12:00 AM – 4:00 AM (Solo Visit)",
+        codeHint: "Visit alone between midnight and 4 AM, then ride with the metalheads",
+        cashTake: "Permanent Health Upgrade + Tattoo & Shirt",
+        weaponLoot: "Hellspawn Comshot 12 Shotgun",
+        vehicleLoot: "None",
+        elevation: "Bonfire Ritual → Hell Arena",
+        schematic: {
+          roadLabel: "NORTHERN PORT GELLHORN",
+          buildingLabel: "CIRCLES OF HELL HOUSE (12–4 AM)",
+          entryLabel: "RIDE WITH METALHEADS TO BONFIRE",
+          targetLabel: "COMSHOT 12 + PERMANENT HEALTH",
+          arrowText: "Solo 12–4 AM → Bonfire → Defeat Satan"
+        },
+        cues: [
+          { step: "1. Midnight Trigger", text: "Approach the 'Circles of Hell' house in northern Port Gellhorn alone between 12:00 AM and 4:00 AM." },
+          { step: "2. Boss Encounter", text: "Ride with the metalheads to the bonfire to trigger the Hell boss fight against Satan." },
+          { step: "3. Boss Rewards", text: "Defeating Satan rewards the Hellspawn Comshot 12 shotgun, a permanent Health upgrade, and an exclusive tattoo and shirt." }
+        ]
+      },
+      {
+        id: "wp_21",
+        codeNum: "#21",
+        title: "The Final Flush (Stamina Upgrade)",
+        zone: "Corsair Key → Frank's Waffles → Gloriana Key",
+        tags: ["Secret"],
+        primaryType: "Secret",
+        x: 258,
+        y: 392,
+        safeCode: "WAiNK Scan: 'Don't Flush' Poster",
+        codeHint: "Available as early as Chapter 1",
+        cashTake: "Permanent Stamina Upgrade",
+        weaponLoot: "None",
+        vehicleLoot: "None",
+        elevation: "Corsair Key Restroom → Gloriana Sewage Plant",
+        schematic: {
+          roadLabel: "CORSAIR KEY (NEXT TO KEY LENTO)",
+          buildingLabel: "MEN'S RESTROOM → WAiNK SCAN",
+          entryLabel: "FRANK'S WAFFLES → GLORIANA PLANT",
+          targetLabel: "PERMANENT STAMINA UPGRADE",
+          arrowText: "Scan Poster → Frank's Waffles → Sewage Plant"
+        },
+        cues: [
+          { step: "1. Corsair Key Restroom", text: "Enter the men's restroom on Corsair Key (next to Key Lento) and scan the 'Don't Flush' poster with WAiNK." },
+          { step: "2. Follow the Trail", text: "Follow the clue chain through Frank's Waffles to the Gloriana Key sewage plant." },
+          { step: "3. Early Stat Boost", text: "Completing the sequence grants a permanent Stamina upgrade right from Chapter 1." }
+        ]
+      },
+      {
+        id: "wp_22",
+        codeNum: "#22",
+        title: "Skunk Ape ('Mr. Mangrove') Hunt",
+        zone: "Hamlet / Key Lento → Cottonmouth Lake",
+        tags: ["Secret", "Weapon"],
+        primaryType: "Secret",
+        x: 162,
+        y: 262,
+        safeCode: "Nighttime Flyer Event",
+        codeHint: "Pick up flyer at Skeeter's Bar (Hamlet) or Rusty Anchor (North Key Lento)",
+        cashTake: "Up to $10,000",
+        weaponLoot: "Mister Mangrove Laird 350 (Tranq Sniper)",
+        vehicleLoot: "None",
+        elevation: "Cottonmouth Lake & Pelican Valley Swamps",
+        schematic: {
+          roadLabel: "SKEETER'S BAR / RUSTY ANCHOR",
+          buildingLabel: "NIGHTTIME SKUNK APE FLYER",
+          entryLabel: "TRACK IN COTTONMOUTH LAKE",
+          targetLabel: "LAIRD 350 SNIPER + $10,000",
+          arrowText: "Grab Night Flyer → Track Swamp Creature"
+        },
+        cues: [
+          { step: "1. Pick Up Night Flyer", text: "Grab the Skunk Ape sighting flyer at Skeeter's Bar in Hamlet or the Rusty Anchor in North Key Lento at night." },
+          { step: "2. Swamp Tracking", text: "Follow the clues around Cottonmouth Lake and Pelican Valley to confront the cryptid." },
+          { step: "3. Unique Sniper & Cash", text: "Rewards up to $10,000 and the Mister Mangrove Laird 350 tranquilizer sniper rifle." }
+        ]
+      },
+      {
+        id: "wp_23",
+        codeNum: "#23",
+        title: "Kyle's Mutated Strawberry",
+        zone: "McKittrick Farm",
+        tags: ["Secret"],
+        primaryType: "Secret",
+        x: 245,
+        y: 265,
+        safeCode: "Complete Kyle's Farm Missions",
+        codeHint: "Works separately for both Jason and Lucia",
+        cashTake: "Permanent Stamina Increase",
+        weaponLoot: "None",
+        vehicleLoot: "Crop-Duster / Chemical Van",
+        elevation: "McKittrick Farm Fields",
+        schematic: {
+          roadLabel: "MCKITTRICK FARM ROAD",
+          buildingLabel: "KYLE'S FARMHOUSE & FIELDS",
+          entryLabel: "CROP-DUSTING & VAN MISSIONS",
+          targetLabel: "EAT MUTATED STRAWBERRY (+STAMINA)",
+          arrowText: "Finish Kyle's Missions → Eat Strawberry"
+        },
+        cues: [
+          { step: "1. Farm Mission Chain", text: "Complete Kyle's crop-dusting and chemical-van missions at McKittrick Farm." },
+          { step: "2. Harvest Reward", text: "Locate and eat the giant mutated strawberry on the farm." },
+          { step: "3. Dual-Character Boost", text: "Grants a permanent Stamina increase—and can be eaten separately by both Jason and Lucia." }
+        ]
+      },
+      {
+        id: "wp_24",
+        codeNum: "#24",
+        title: "Ghost Ship & Cursed Knife",
+        zone: "St. Lucia Lighthouse (Little Hardin Island)",
+        tags: ["Secret", "Weapon"],
+        primaryType: "Secret",
+        x: 488,
+        y: 388,
+        safeCode: "After Midnight (Scuba + Detector + Binoculars)",
+        codeHint: "Bring scuba gear, metal detector, and binoculars before dawn",
+        cashTake: "Spectral Encounter",
+        weaponLoot: "Cursed Knife",
+        vehicleLoot: "Boat to Little Hardin Island",
+        elevation: "Lighthouse → Eastern Wreck",
+        schematic: {
+          roadLabel: "LITTLE HARDIN ISLAND COAST",
+          buildingLabel: "ST. LUCIA LIGHTHOUSE (MIDNIGHT)",
+          entryLabel: "LOGBOOK → DIVE EAST WRECK",
+          targetLabel: "WATCH BEFORE DAWN → CURSED KNIFE",
+          arrowText: "Logbook → Dive Wreck → Lighthouse Watch"
+        },
+        cues: [
+          { step: "1. Gear & Timing", text: "Head to St. Lucia Lighthouse on Little Hardin Island after midnight with scuba gear, a metal detector, and binoculars." },
+          { step: "2. Wreck Dive", text: "Read the lighthouse logbook, dive the eastern shipwreck, and return to the lighthouse to watch through binoculars before dawn." },
+          { step: "3. Haunted Blade", text: "Completing the apparition sequence awards the Cursed Knife." }
+        ]
+      },
+      {
+        id: "wp_25",
+        codeNum: "#25",
+        title: "Fountain of Youth",
+        zone: "South-Central Capri",
+        tags: ["Secret"],
+        primaryType: "Secret",
+        x: 365,
+        y: 396,
+        safeCode: "Interact & Drink",
+        codeHint: "Hidden historic stone fountain in south-central Capri",
+        cashTake: "Health + Stamina + Focus Boost",
+        weaponLoot: "None",
+        vehicleLoot: "None",
+        elevation: "Ground Courtyard",
+        schematic: {
+          roadLabel: "SOUTH-CENTRAL CAPRI",
+          buildingLabel: "STONE FOUNTAIN COURTYARD",
+          entryLabel: "DRINK FROM FOUNTAIN",
+          targetLabel: "HEALTH, STAMINA & FOCUS BOOST",
+          arrowText: "Locate Capri Fountain → Drink Water"
+        },
+        cues: [
+          { step: "1. Landmark Anchor", text: "Hidden stone fountain tucked into south-central Capri." },
+          { step: "2. Interaction", text: "Walk up to the basin and drink from the water." },
+          { step: "3. Payoff", text: "Boosts your Health, Stamina, and Focus." }
+        ]
+      },
+      {
+        id: "wp_26",
+        codeNum: "#26",
+        title: "Dexter Kill Room & Trinity Apartments",
+        zone: "South Key Lento & Vice City",
+        tags: ["Secret"],
+        primaryType: "Secret",
+        x: 215,
+        y: 332,
+        safeCode: "Visual Easter Egg Rooms",
+        codeHint: "1:1 plastic-wrapped kill room in South Key Lento + Trinity killer apartment",
+        cashTake: "TV Show Easter Egg",
+        weaponLoot: "Syringes & Plastic-Sheet Kill Room",
+        vehicleLoot: "None",
+        elevation: "Interior Room & Apartment Roof",
+        schematic: {
+          roadLabel: "SOUTH KEY LENTO / TRINITY APTS",
+          buildingLabel: "PLASTIC-SHEET KILL ROOM",
+          entryLabel: "INTERIOR ROOM & ROOF SYRINGES",
+          targetLabel: "DEXTER & TRINITY KILLER TRIBUTE",
+          arrowText: "Inspect Kill Room → Check Trinity Roof"
+        },
+        cues: [
+          { step: "1. South Key Lento Room", text: "Find the 1:1 plastic-wrapped kill room recreation in South Key Lento complete with trophies and tools." },
+          { step: "2. Trinity Apartments", text: "Check Trinity Apartments in Vice City for the Trinity Killer's apartment interior and rooftop syringes." },
+          { step: "3. Offshore Detail", text: "Underwater body dumps can also be spotted while diving offshore." }
+        ]
+      },
+      {
+        id: "wp_27",
+        codeNum: "#27",
+        title: "F&F Eclipse, 'ASS MAN' Car & FNAF Warehouse",
+        zone: "Vespucci Island / Hamlet Impound / Decor District",
+        tags: ["Secret", "Vehicle"],
+        primaryType: "Secret",
+        x: 432,
+        y: 262,
+        safeCode: "3 Pop-Culture Vehicle & Night Spots",
+        codeHint: "Vespucci villa garage, Hamlet police impound, and 17th St Decor District at night",
+        cashTake: "Iconic Movie & TV Cars",
+        weaponLoot: "FNAF Animatronic Encounter (Jason at Night)",
+        vehicleLoot: "Green Eclipse & Red 'ASS MAN' Phoenix",
+        elevation: "Villa Garage / Impound Lot / Warehouse",
+        schematic: {
+          roadLabel: "VESPUCCI / HAMLET / 17TH ST DECOR",
+          buildingLabel: "3 POP-CULTURE EASTER EGG SPOTS",
+          entryLabel: "GARAGE / IMPOUND / NIGHT WAREHOUSE",
+          targetLabel: "ECLIPSE + 'ASS MAN' PHOENIX + FNAF",
+          arrowText: "Vespucci Garage → Hamlet Impound → 17th St"
+        },
+        cues: [
+          { step: "1. Fast & Furious Eclipse", text: "Check the villa garage on Vespucci Island for a green modified tuner modeled after Paul Walker's Mitsubishi Eclipse." },
+          { step: "2. Seinfeld 'ASS MAN' Plate", text: "Retrieve the red Phoenix from the Hamlet police impound yard to spot the 'ASS MAN' license plate and flamingo." },
+          { step: "3. FNAF Animatronic Warehouse", text: "Visit Vice Novelty on 17th St (Decor District) as Jason at night for a Five Nights at Freddy's animatronic scare." }
+        ]
       }
     ];
 
-    let activeFilter = "all";
-    let selectedId = WAYPOINTS[0].id;
+    let savedState = {};
+    try {
+      savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      savedState = {};
+    }
 
-    function getCategoryColor(wp) {
-      if (wp.found) return "#34d399";
-      if (wp.category === "Stash") return "#f472b6";
-      if (wp.category === "Jump") return "#fbbf24";
+    let activeFilter = "all";
+    let selectedId = DEFAULT_WAYPOINTS[0].id;
+
+    function getState(id) {
+      if (!savedState[id]) savedState[id] = { found: false, notes: [] };
+      return savedState[id];
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      } catch (e) {}
+    }
+
+    function getPinColor(wp) {
+      if (getState(wp.id).found) return "#34d399";
+      if (wp.primaryType === "Safehouse") return "#c084fc";
+      if (wp.primaryType === "Safe") return "#fbbf24";
+      if (wp.primaryType === "Weapon") return "#f472b6";
+      if (wp.primaryType === "Secret") return "#fb923c";
       return "#38bdf8";
     }
 
     function filteredWaypoints() {
-      return WAYPOINTS.filter((wp) => {
+      return DEFAULT_WAYPOINTS.filter((wp) => {
         if (activeFilter === "all") return true;
-        if (activeFilter === "uncollected") return !wp.found;
-        return wp.category === activeFilter;
+        if (activeFilter === "uncollected") return !getState(wp.id).found;
+        return wp.tags.includes(activeFilter);
       });
     }
 
     function updateProgressPill() {
-      const foundCount = WAYPOINTS.filter((w) => w.found).length;
-      document.getElementById("progressPill").textContent = `Found: ${foundCount} / ${WAYPOINTS.length}`;
+      const foundCount = DEFAULT_WAYPOINTS.filter((w) => getState(w.id).found).length;
+      document.getElementById("progressPill").textContent = `Found: ${foundCount} / ${DEFAULT_WAYPOINTS.length}`;
+    }
+
+    function renderQuickSelect() {
+      const select = document.getElementById("quickSelect");
+      const visible = filteredWaypoints();
+      select.innerHTML = visible.map((wp) => {
+        const done = getState(wp.id).found ? "✓ " : "";
+        return `<option value="${wp.id}" ${wp.id === selectedId ? "selected" : ""}>${done}${wp.codeNum} — ${wp.title} (${wp.zone})</option>`;
+      }).join("");
     }
 
     function renderMapPins() {
@@ -488,72 +1137,97 @@
 
       pinLayer.innerHTML = visible.map((wp) => {
         const isSelected = wp.id === selectedId;
-        const color = getCategoryColor(wp);
+        const color = getPinColor(wp);
         return `
           <g class="pin-group" onclick="selectWaypoint('${wp.id}')">
-            ${isSelected ? `<circle cx="${wp.x}" cy="${wp.y}" r="18" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="3 3" />` : ""}
-            <circle class="pin-dot" cx="${wp.x}" cy="${wp.y}" r="11" fill="${color}" stroke="#090d16" stroke-width="2.5" />
-            <text x="${wp.x}" y="${wp.y + 3.5}" text-anchor="middle" fill="#090d16" font-size="9.5" font-weight="800">${wp.code.replace("#", "")}</text>
+            ${isSelected ? `<circle cx="${wp.x}" cy="${wp.y}" r="16.5" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="3 3" />` : ""}
+            <circle cx="${wp.x}" cy="${wp.y}" r="10.5" fill="${color}" stroke="#090d16" stroke-width="2.2" />
+            <text x="${wp.x}" y="${wp.y + 3.2}" text-anchor="middle" fill="#090d16" font-size="8.8" font-weight="800">${wp.codeNum.replace("#", "")}</text>
           </g>
         `;
       }).join("");
     }
 
+    function copySafeCode(codeText, btnEl) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(codeText).catch(() => {});
+      }
+      const orig = btnEl.textContent;
+      btnEl.textContent = "Copied!";
+      setTimeout(() => { btnEl.textContent = orig; }, 1200);
+    }
+
     function renderDetailCard() {
-      const wp = WAYPOINTS.find((w) => w.id === selectedId) || WAYPOINTS[0];
+      const wp = DEFAULT_WAYPOINTS.find((w) => w.id === selectedId) || DEFAULT_WAYPOINTS[0];
+      const st = getState(wp.id);
       const card = document.getElementById("detailCard");
 
-      const notesHtml = wp.playerNotes.length
-        ? `<div style="margin-top:8px;">
-             ${wp.playerNotes.map((n) => `<span class="pill pill-amber">Note: ${n}</span>`).join("")}
+      const notesHtml = st.notes.length
+        ? `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+             ${st.notes.map((n) => `<span class="pill pill-purple">Cue: ${n}</span>`).join("")}
            </div>`
         : "";
 
       card.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <span class="pill">${wp.codeNum} · ${wp.zone}</span>
+          ${wp.tags.map((t) => `<span class="pill ${t === "Secret" ? "pill-orange" : "pill-pink"}">${t}</span>`).join(" ")}
+          <span class="pill ${st.found ? "pill-green" : "pill-amber"}">${st.found ? "Found" : "Uncollected"}</span>
+          <h2 style="margin:8px 0 4px; font-size:1.1rem; color:#f8fafc;">${wp.title}</h2>
+        </div>
+
+        <div class="code-banner">
           <div>
-            <span class="pill">${wp.code} · ${wp.zone}</span>
-            <span class="pill pill-pink">${wp.category}</span>
-            <span class="pill ${wp.found ? "pill-green" : "pill-amber"}">${wp.found ? "Found" : "Uncollected"}</span>
-            <h2 style="margin:8px 0 4px; font-size:1.12rem; color:#f8fafc;">${wp.title}</h2>
+            <div style="font-size:0.71rem; color:#fde68a; font-weight:700; text-transform:uppercase;">Safe / Door / Quest Trigger</div>
+            <div class="code-value">${wp.safeCode}</div>
+            <div style="font-size:0.74rem; color:#cbd5e1;">${wp.codeHint}</div>
+          </div>
+          <button type="button" onclick="copySafeCode('${wp.safeCode.replace(/'/g, "\\'")}', this)">Copy</button>
+        </div>
+
+        <div class="loot-grid">
+          <div class="loot-box">
+            <span class="loot-label">Cash / Stat Upgrade</span>
+            ${wp.cashTake}
+          </div>
+          <div class="loot-box">
+            <span class="loot-label">Weapon / Reward</span>
+            ${wp.weaponLoot}
+          </div>
+          <div class="loot-box">
+            <span class="loot-label">Vehicle / Access</span>
+            ${wp.vehicleLoot}
+          </div>
+          <div class="loot-box">
+            <span class="loot-label">Elevation &amp; Entry</span>
+            ${wp.elevation}
           </div>
         </div>
 
-        <div style="font-size:0.82rem; color:#cbd5e1; margin-bottom:6px;">
-          <strong>Elevation:</strong> ${wp.elevation} &nbsp;|&nbsp; <strong>Approach:</strong> ${wp.approach}
-        </div>
-
-        <!-- 2D TACTICAL MICRO-RADAR SCHEMATIC (ORIGINAL SVG) -->
         <div class="schematic-box">
           <div class="schematic-title">
             <span>2D MICRO-RADAR LAYOUT</span>
             <span style="color:#38bdf8;">${wp.schematic.arrowText}</span>
           </div>
-          <svg viewBox="0 0 420 145" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="420" height="145" rx="8" fill="#070d19" />
-            <!-- Road Strip -->
-            <rect x="12" y="14" width="396" height="24" rx="4" fill="#1e293b" />
-            <text x="210" y="30" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${wp.schematic.roadLabel}</text>
+          <svg viewBox="0 0 420 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="140" rx="8" fill="#070d19" />
+            <rect x="12" y="12" width="396" height="24" rx="4" fill="#1e293b" />
+            <text x="210" y="28" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">${wp.schematic.roadLabel}</text>
 
-            <!-- Structure Block -->
-            <rect x="35" y="54" width="175" height="72" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.5" />
-            <text x="122" y="94" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-weight="700">${wp.schematic.buildingLabel}</text>
+            <rect x="28" y="50" width="180" height="72" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.5" />
+            <text x="118" y="90" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-weight="700">${wp.schematic.buildingLabel}</text>
 
-            <!-- Entry Marker -->
-            <rect x="235" y="54" width="150" height="30" rx="5" fill="#1f2937" stroke="#fbbf24" stroke-width="1.5" />
-            <text x="310" y="73" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">${wp.schematic.entryLabel}</text>
+            <rect x="232" y="50" width="160" height="30" rx="5" fill="#1f2937" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="312" y="69" text-anchor="middle" fill="#fde68a" font-size="8.8" font-weight="700">${wp.schematic.entryLabel}</text>
 
-            <!-- Exact Target Marker -->
-            <rect x="235" y="96" width="150" height="30" rx="5" fill="rgba(244,114,182,0.18)" stroke="#f472b6" stroke-width="1.5" />
-            <text x="310" y="115" text-anchor="middle" fill="#fbcfe8" font-size="9.5" font-weight="700">★ ${wp.schematic.targetLabel}</text>
+            <rect x="232" y="92" width="160" height="30" rx="5" fill="rgba(244,114,182,0.18)" stroke="#f472b6" stroke-width="1.5" />
+            <text x="312" y="111" text-anchor="middle" fill="#fbcfe8" font-size="8.8" font-weight="700">★ ${wp.schematic.targetLabel}</text>
 
-            <!-- Approach Arrow -->
-            <path d="M 210 70 L 230 70" stroke="#38bdf8" stroke-width="2.5" />
-            <path d="M 310 84 L 310 94" stroke="#f472b6" stroke-width="2.5" />
+            <path d="M 208 65 L 228 65" stroke="#38bdf8" stroke-width="2.5" />
+            <path d="M 312 80 L 312 90" stroke="#f472b6" stroke-width="2.5" />
           </svg>
         </div>
 
-        <!-- 3-POINT VISUAL LANDMARK CUES -->
         <ul class="cue-list">
           ${wp.cues.map((c) => `
             <li>
@@ -566,13 +1240,13 @@
         ${notesHtml}
 
         <div class="note-input-row">
-          <input type="text" id="customCueInput" placeholder="Add your own visual landmark cue..." />
+          <input type="text" id="customCueInput" placeholder="Save your own landmark reminder..." />
           <button type="button" onclick="addCustomNote('${wp.id}')">Save Cue</button>
         </div>
 
         <div class="action-row">
           <button type="button" class="btn-found" onclick="toggleFound('${wp.id}')">
-            ${wp.found ? "Undo Found" : "Mark as Found"}
+            ${st.found ? "Undo Found" : "Mark as Found"}
           </button>
           <button type="button" class="btn-primary" onclick="nextWaypoint()">Next Pin →</button>
         </div>
@@ -581,15 +1255,17 @@
 
     function selectWaypoint(id) {
       selectedId = id;
+      renderQuickSelect();
       renderMapPins();
       renderDetailCard();
     }
 
     function toggleFound(id) {
-      const wp = WAYPOINTS.find((w) => w.id === id);
-      if (!wp) return;
-      wp.found = !wp.found;
+      const st = getState(id);
+      st.found = !st.found;
+      persist();
       updateProgressPill();
+      renderQuickSelect();
       renderMapPins();
       renderDetailCard();
     }
@@ -598,19 +1274,25 @@
       const input = document.getElementById("customCueInput");
       const val = input.value.trim();
       if (!val) return;
-      const wp = WAYPOINTS.find((w) => w.id === id);
-      if (wp) {
-        wp.playerNotes.push(val);
-        renderDetailCard();
-      }
+      getState(id).notes.push(val);
+      persist();
+      renderDetailCard();
     }
 
     function nextWaypoint() {
       const visible = filteredWaypoints();
       if (!visible.length) return;
       const idx = visible.findIndex((w) => w.id === selectedId);
-      const next = visible[(idx + 1) % visible.length];
-      selectWaypoint(next.id);
+      selectWaypoint(visible[(idx + 1) % visible.length].id);
+    }
+
+    function resetProgress() {
+      savedState = {};
+      persist();
+      updateProgressPill();
+      renderQuickSelect();
+      renderMapPins();
+      renderDetailCard();
     }
 
     document.querySelectorAll("#filterBar button").forEach((btn) => {
@@ -622,12 +1304,14 @@
         if (visible.length && !visible.some((w) => w.id === selectedId)) {
           selectedId = visible[0].id;
         }
+        renderQuickSelect();
         renderMapPins();
         renderDetailCard();
       });
     });
 
     updateProgressPill();
+    renderQuickSelect();
     renderMapPins();
     renderDetailCard();
   </script>
